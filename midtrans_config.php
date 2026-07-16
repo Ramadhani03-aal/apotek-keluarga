@@ -2,8 +2,8 @@
 
 require_once 'vendor/autoload.php';
 
-\Midtrans\Config::$serverKey = 'Mid-server-PmYguHWHIv4UzFOM90wnIwxH';
-\Midtrans\Config::$clientKey = 'Mid-client-oCQsU_DS6xdsLiCZ';
+\Midtrans\Config::$serverKey = '$serverKey = "YOUR_MIDTRANS_SERVER_KEY";';
+\Midtrans\Config::$clientKey = '$serverKey = "YOUR_MIDTRANS_SERVER_KEY";';
 \Midtrans\Config::$isProduction = false;
 
 \Midtrans\Config::$isSanitized = true;

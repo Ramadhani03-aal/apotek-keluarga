@@ -66,7 +66,7 @@ if ($userMessage === "") {
 }
 
 
-$apiKey = "AQ.Ab8RN6JP6znwhhaxKYXqCAdSW-c50L8Cmm6fgz4qk7JHdNGf0w";
+$apiKey = "YOUR_GOOGLE_API_KEY";;
 
 if (trim($apiKey) === "") {
     echo json_encode([
