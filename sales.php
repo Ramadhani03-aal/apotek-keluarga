@@ -38,7 +38,6 @@ if(isset($_POST['payment'])){
     $prices = $_POST['price'] ?? [];
     $quantities = $_POST['quantity'] ?? [];
 
-    // ================= HITUNG TOTAL =================
     $total = 0;
     $details = [];
 
@@ -75,7 +74,6 @@ if(isset($_POST['payment'])){
     }
 }
 
-    // ================= VALIDASI CASH =================
     $amount_paid = ($method == 'Cash') ? ($_POST['amount_paid'] ?? 0) : 0;
 
     if($method == 'Cash' && $amount_paid < $total){
@@ -201,13 +199,12 @@ if(isset($_GET['success']) && isset($_GET['order_id'])){
             ];
         }
 
-        // update status jadi success
+        // update status 
         mysqli_query($conn,"
             UPDATE sales SET payment_status='success'
             WHERE id='$sale_id'
         ");
 
-        // 🔥 ini bikin tampil seperti CASH
         $receipt = [
             "id"=>$sale_id,
             "customer"=>$data['customer_name'],
@@ -222,8 +219,7 @@ if(isset($_GET['success']) && isset($_GET['order_id'])){
     }
 }
 ?>
-
-
+    
 <!DOCTYPE html>
 <html>
 <head><meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -238,8 +234,6 @@ data-client-key="Mid-client-oCQsU_DS6xdsLiCZ"></script>
     padding: 0;
 }
 
-
-/* ===== GLOBAL ===== */
 body {
     font-family:'Segoe UI';
     background: url('image/bg.png') no-repeat center/cover;
@@ -267,8 +261,6 @@ body::before {
 .menu-item img{    width:22px;    height:22px;    object-fit:contain;}
 .menu-item:hover{    background:#a89272;}.menu-item.active{    background:#b8a589;    border-radius:20px;}
 
-
-/* ===== LAYOUT ===== */
 .container{
     display:flex;
     gap:10px;
